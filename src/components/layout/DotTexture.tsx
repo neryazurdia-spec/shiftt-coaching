@@ -6,41 +6,37 @@ export interface DotTextureProps {
   children: React.ReactNode;
   className?: string;
   glowPosition?: GlowPosition;
+  id?: string;
 }
 
-/** Coordenadas del gradiente azul principal según la posición del glow. */
+/** Coordenadas del glow azul principal según la posición pedida. */
 const GLOW_COORDS: Record<GlowPosition, string> = {
-  'top-right': '78% 18%',
-  'top-left':  '22% 18%',
-  'center':    '50% 50%',
+  'top-right': '82% 8%',
+  'top-left': '18% 8%',
+  center: '50% 40%',
 };
 
 function buildBackground(position: string): string {
   return [
-    `radial-gradient(ellipse at ${position}, rgba(27,78,237,0.22) 0%, transparent 52%)`,
-    'radial-gradient(ellipse at 12% 80%, rgba(200,210,255,0.06) 0%, transparent 44%)',
-    'radial-gradient(circle at center, rgba(255,255,255,0.058) 0.65px, transparent 0.65px)',
+    `radial-gradient(700px 480px at ${position}, rgba(27,78,216,0.34), transparent 70%)`,
+    'radial-gradient(620px 460px at 0% 100%, rgba(124,155,245,0.12), transparent 70%)',
+    'radial-gradient(circle at center, rgba(255,255,255,0.07) 0.7px, transparent 0.7px)',
     '#0A0A0A',
   ].join(', ');
 }
 
 /**
- * DotTexture — contenedor de fondo oscuro con textura de puntos y glow azul.
- * `glowPosition` controla dónde aparece el acento luminoso azul.
+ * DotTexture — fondo oscuro con textura de puntos, glow azul y una mancha suave de azul claro.
+ * `glowPosition` controla dónde aparece el glow principal.
  */
-export function DotTexture({
-  children,
-  className = '',
-  glowPosition = 'top-right',
-}: DotTextureProps) {
-  const coords = GLOW_COORDS[glowPosition];
-
+export function DotTexture({ children, className = '', glowPosition = 'top-right', id }: DotTextureProps) {
   return (
     <div
+      id={id}
       className={['relative', className].filter(Boolean).join(' ')}
       style={{
-        background: buildBackground(coords),
-        backgroundSize: '100% 100%, 100% 100%, 7px 7px',
+        background: buildBackground(GLOW_COORDS[glowPosition]),
+        backgroundSize: '100% 100%, 100% 100%, 8px 8px, auto',
       }}
     >
       {children}

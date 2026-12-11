@@ -32,7 +32,7 @@ const faqs: FAQItem[] = [
   {
     question: '¿Cómo funciona el proceso desde que agendo hasta que recibo mi plan?',
     answer:
-      'Primero una discovery call gratuita de 30 minutos para diagnosticar tu situación. Si hay fit, agendamos las 2 sesiones del Plan SHIFTT. Sesión 1: análisis de CV, LinkedIn SSI y orientación de carrera. Sesión 2: entrega de tu informe personal con plan de acción de 3 meses. Todo en un máximo de 2 semanas.',
+      'Primero una discovery call gratuita de 30 minutos para diagnosticar tu situación. Si hay fit, agendamos la sesión del Plan SHIFTT, de 70 minutos: análisis de CV, LinkedIn SSI y orientación de carrera. Después te enviamos tu informe personal con plan de acción de 3 meses. Todo en un máximo de 2 semanas.',
   },
 ];
 
@@ -46,77 +46,88 @@ export function FAQ() {
     setDisplayedText('');
   };
 
+  const [typing, setTyping] = useState(false);
+
   useEffect(() => {
     if (openIndex === null) {
       setDisplayedText('');
+      setTyping(false);
       return;
     }
 
     const fullText = faqs[openIndex].answer;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedText(fullText);
+      return;
+    }
+
     let i = 0;
     setDisplayedText('');
+    setTyping(true);
 
     const interval = setInterval(() => {
       i++;
       setDisplayedText(fullText.slice(0, i));
-      if (i >= fullText.length) clearInterval(interval);
+      if (i >= fullText.length) {
+        clearInterval(interval);
+        setTyping(false);
+      }
     }, 18);
 
     return () => clearInterval(interval);
   }, [openIndex]);
 
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section id="preguntas" className="wash-light py-16 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6">
         <SectionLabel>Resolvemos tus dudas</SectionLabel>
         <h2
-          className="font-display font-bold text-[#0A0A0A] mt-3 mb-12 text-[32px] md:text-[48px]"
-          style={{ letterSpacing: '-1.5px' }}
+          className="font-display font-bold text-[#0A0A0A] mt-3 mb-10 text-[32px] md:text-[48px]"
+          style={{ letterSpacing: '-0.035em' }}
         >
           Preguntas frecuentes
         </h2>
 
-        <div>
+        <div className="glass-light px-6 max-w-[860px]">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={faq.question}
-                className={`border-b border-[#E5E7EB]${index === 0 ? ' border-t' : ''}`}
+                style={{ borderTop: index > 0 ? '1px solid rgba(10,10,10,0.07)' : undefined }}
               >
                 <button
                   type="button"
                   onClick={() => toggle(index)}
-                  className="flex justify-between items-center w-full py-5 text-left cursor-pointer"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-${index}`}
+                  className="flex justify-between items-center gap-4 w-full min-h-[56px] py-5 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span
                     className="font-display font-semibold text-[#0A0A0A]"
-                    style={{ fontSize: '16px' }}
+                    style={{ fontSize: '17px', lineHeight: 1.3 }}
                   >
                     {faq.question}
                   </span>
                   <span
-                    style={{
-                      color: '#1B4ED8',
-                      fontSize: '16px',
-                      flexShrink: 0,
-                      marginLeft: '16px',
-                      lineHeight: 1,
-                    }}
+                    aria-hidden="true"
+                    className="flex-none w-8 h-8 rounded-[10px] grid place-items-center text-accent text-lg transition-transform duration-[400ms] ease-soft"
+                    style={{ background: 'rgba(27,78,216,0.09)', transform: isOpen ? 'rotate(45deg)' : 'none' }}
                   >
-                    {isOpen ? '×' : '+'}
+                    +
                   </span>
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ease-in-out${
+                  id={`faq-${index}`}
+                  className={`grid transition-all duration-[400ms] ease-soft${
                     isOpen ? ' grid-rows-[1fr] opacity-100' : ' grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="overflow-hidden">
                     <p
-                      className="font-body pb-5"
-                      style={{ fontSize: '14px', color: '#6B7280', lineHeight: 1.7 }}
+                      className={`font-body pb-5${isOpen && typing ? ' type-cursor' : ''}`}
+                      style={{ fontSize: '15px', color: '#5B6472', lineHeight: 1.7 }}
                     >
                       {isOpen ? displayedText : ''}
                     </p>

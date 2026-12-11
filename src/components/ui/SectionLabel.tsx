@@ -6,27 +6,16 @@ export interface SectionLabelProps {
   className?: string;
 }
 
-/** Color para fondo oscuro (light=true): ligeramente más claro que mid para contraste inverso. */
-const COLOR_LIGHT = '#4B5563';
-const COLOR_DEFAULT = '#6B7280';
-
 /**
- * SectionLabel — etiqueta de sección en mayúsculas con tracking amplio.
- * Usar `light` cuando el componente se coloca sobre fondos oscuros.
+ * SectionLabel — etiqueta corta sobre cada título de sección.
+ * Azul sobre fondo claro; azul luz (`light`) sobre fondo oscuro, ambos con contraste legible.
  */
-export function SectionLabel({
-  children,
-  light = false,
-  className = '',
-}: SectionLabelProps) {
+export function SectionLabel({ children, light = false, className = '' }: SectionLabelProps) {
   return (
     <span
-      className={['font-body font-semibold uppercase', className].filter(Boolean).join(' ')}
-      style={{
-        fontSize: '10px',
-        letterSpacing: '4px',
-        color: light ? COLOR_LIGHT : COLOR_DEFAULT,
-      }}
+      className={['font-body font-medium text-[13px]', light ? 'text-sky' : 'text-accent', className]
+        .filter(Boolean)
+        .join(' ')}
     >
       {children}
     </span>
