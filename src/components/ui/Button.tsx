@@ -15,11 +15,11 @@ export interface ButtonProps {
 }
 
 const BASE =
-  'inline-flex items-center justify-center px-6 py-3 font-body font-medium text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2';
+  'inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl font-body font-semibold text-sm transition-[transform,box-shadow,background-color] duration-[400ms] ease-soft hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky focus-visible:ring-offset-2';
 
 const VARIANTS: Record<ButtonProps['variant'], string> = {
   primary:
-    'bg-accent text-white hover:bg-[#1542C0] disabled:opacity-50 disabled:cursor-not-allowed',
+    'bg-accent text-white hover:bg-[#1542C0] shadow-[0_10px_24px_-10px_rgba(27,78,216,0.8),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_16px_30px_-12px_rgba(27,78,216,0.9),inset_0_1px_0_rgba(255,255,255,0.2)] disabled:opacity-50 disabled:cursor-not-allowed',
   secondary:
     'bg-transparent text-accent hover:bg-[#EFF6FF] disabled:opacity-50 disabled:cursor-not-allowed',
 };
@@ -29,7 +29,7 @@ const SECONDARY_BORDER = { border: '1.5px solid #1B4ED8' } as const;
 /**
  * Botón principal de SHIFTT Coaching.
  * Renderiza como `<a>` si recibe `href`, o como `<button>` en caso contrario.
- * La variante 'primary' usa fondo sólido azul; 'secondary' usa borde + fondo transparente.
+ * 'primary': azul sólido con sombra azul y leve elevación al pasar el mouse; 'secondary': borde + fondo transparente.
  * Acepta `className` para sobreescribir tamaño, padding u otras utilidades via twMerge.
  */
 export function Button({

@@ -3,6 +3,7 @@ import React from 'react';
 const navLinks = [
   { label: 'Plan SHIFTT', href: '#plan' },
   { label: 'Servicios', href: '#servicios' },
+  { label: 'Preguntas', href: '#preguntas' },
   { label: 'Contacto', href: '#contacto' },
 ] as const;
 
@@ -30,14 +31,14 @@ export function Footer() {
               </span>
               <span
                 className="font-body uppercase"
-                style={{ fontSize: '9px', letterSpacing: '5px', color: '#6B7280', marginTop: '3px' }}
+                style={{ fontSize: '9px', letterSpacing: '5px', color: '#8B93A1', marginTop: '3px' }}
               >
                 COACHING
               </span>
             </div>
             <p
               className="font-body font-normal"
-              style={{ fontSize: '11px', color: '#374151', lineHeight: 2, marginTop: '12px' }}
+              style={{ fontSize: '13px', color: '#8B93A1', lineHeight: 2, marginTop: '12px' }}
             >
               Metodología INCAE Business School
             </p>
@@ -46,8 +47,8 @@ export function Footer() {
           {/* Columna 2 — Navegación */}
           <div>
             <p
-              className="font-body font-semibold uppercase"
-              style={{ fontSize: '11px', letterSpacing: '2px', color: '#6B7280' }}
+              className="font-body font-semibold"
+              style={{ fontSize: '13px', color: '#8B93A1' }}
             >
               Navegación
             </p>
@@ -57,7 +58,7 @@ export function Footer() {
                   key={link.href}
                   href={link.href}
                   className="font-body font-normal transition-colors duration-150 hover:text-white"
-                  style={{ fontSize: '13px', color: '#9CA3AF' }}
+                  style={{ fontSize: '14px', color: '#B3B8C2' }}
                 >
                   {link.label}
                 </a>
@@ -68,8 +69,8 @@ export function Footer() {
           {/* Columna 3 — Contacto */}
           <div id="contacto">
             <p
-              className="font-body font-semibold uppercase"
-              style={{ fontSize: '11px', letterSpacing: '2px', color: '#6B7280' }}
+              className="font-body font-semibold"
+              style={{ fontSize: '13px', color: '#8B93A1' }}
             >
               Contacto
             </p>
@@ -81,7 +82,7 @@ export function Footer() {
                   target={item.href.startsWith('http') ? '_blank' : undefined}
                   rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="font-body font-normal transition-colors duration-150 hover:text-white break-all"
-                  style={{ fontSize: '12px', color: '#9CA3AF' }}
+                  style={{ fontSize: '14px', color: '#B3B8C2' }}
                 >
                   {item.label}
                 </a>
@@ -93,12 +94,12 @@ export function Footer() {
         {/* Bottom bar */}
         <div
           className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2"
-          style={{ borderTop: '1px solid #141414', marginTop: '48px', paddingTop: '24px' }}
+          style={{ borderTop: '1px solid rgba(255,255,255,0.07)', marginTop: '48px', paddingTop: '24px' }}
         >
-          <p className="font-body font-normal" style={{ fontSize: '11px', color: '#374151' }}>
+          <p className="font-body font-normal" style={{ fontSize: '13px', color: '#8B93A1' }}>
             © 2026 SHIFTT Coaching. Guatemala, C.A.
           </p>
-          <p className="font-body font-normal" style={{ fontSize: '11px', color: '#374151' }}>
+          <p className="font-body font-normal" style={{ fontSize: '13px', color: '#8B93A1' }}>
             Hecho con metodología INCAE Business School
           </p>
         </div>

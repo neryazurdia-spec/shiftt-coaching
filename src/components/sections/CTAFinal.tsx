@@ -6,92 +6,81 @@ import { DotTexture, SectionLabel, Button } from '@/components/ui';
 
 const paymentMethods = ['Transferencia BAC', 'Transferencia BI', 'Link de pago al agendar'] as const;
 
+const steps = [
+  { title: 'Agenda en Google Calendar', text: '30 minutos, sin compromiso. Confirmas en segundos.' },
+  { title: 'Confirma tu lugar con el pago', text: 'Para garantizar tu espacio aplica tu pago previamente.' },
+  { title: 'Sesión de 70 minutos', text: 'Trabajamos tu CV, tu LinkedIn y tu plan de 3 meses.' },
+] as const;
+
 /**
- * CTAFinal — dos zonas: CTA de agendamiento sobre DotTexture
- * y bloque de confirmación de pago sobre fondo #111.
+ * CTAFinal — cierre en dos columnas: llamado a agendar con medios de pago,
+ * y una tarjeta de vidrio con los 3 pasos desde que agendas hasta tu sesión.
  */
 export function CTAFinal() {
   return (
-    <div>
-      {/* ZONA 1 — Acción */}
-      <DotTexture glowPosition="center" className="py-24">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-[520px] mx-auto px-6 text-center"
-        >
+    <DotTexture glowPosition="center" className="py-20 md:py-28">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, ease: [0.22, 0.8, 0.24, 1] }}
+        className="max-w-[1200px] mx-auto px-6 grid gap-10 md:grid-cols-2 items-center"
+      >
+        <div>
           <SectionLabel light>¿Listo para el cambio?</SectionLabel>
-
           <h2
-            className="font-display font-bold text-white"
-            style={{ fontSize: 'clamp(28px, 4vw, 36px)', letterSpacing: '-1px', margin: '16px 0' }}
+            className="font-display font-bold text-white mt-3 mb-8"
+            style={{ fontSize: 'clamp(32px, 4.6vw, 48px)', letterSpacing: '-0.035em', lineHeight: 1.04 }}
           >
             Agenda tu discovery call gratuita
           </h2>
-
-          <p
-            className="font-body font-normal"
-            style={{ fontSize: '15px', color: '#6B7280', lineHeight: 1.7, marginBottom: '32px' }}
-          >
-            30 minutos. Sin compromiso.
-          </p>
-
           <Button
             variant="primary"
             href="https://calendar.app.google/4Be7DMWFuFzKJqDv7"
             target="_blank"
-            className="px-10 py-4 text-base"
+            className="px-8 py-4 text-[15px]"
           >
-            Agendar ahora
+            Agendar ahora <span aria-hidden="true">→</span>
           </Button>
-
-          <p
-            className="font-body font-normal"
-            style={{ fontSize: '12px', color: '#4B5563', marginTop: '12px' }}
-          >
-            Google Calendar · Confirmas en segundos
-          </p>
-        </motion.div>
-      </DotTexture>
-
-      {/* ZONA 2 — Confirmación de pago */}
-      <div style={{ backgroundColor: '#111111', padding: '40px 24px' }}>
-        <div className="max-w-[520px] mx-auto text-center">
-          <p
-            className="font-body font-semibold uppercase"
-            style={{ fontSize: '10px', color: '#4B5563', letterSpacing: '3px', marginBottom: '16px' }}
-          >
-            ¿YA AGENDASTE? CONFIRMA TU LUGAR
-          </p>
-
-          <div
-            aria-hidden="true"
-            style={{ width: '32px', height: '1px', background: '#2A2A2A', margin: '0 auto 20px' }}
-          />
-
-          <p
-            className="font-body font-medium"
-            style={{ fontSize: '14px', color: '#9CA3AF' }}
-          >
-            Para garantizar tu espacio aplica tu pago previamente.
-          </p>
-
-          <div className="flex items-center justify-center flex-wrap" style={{ gap: '20px', marginTop: '14px' }}>
+          <div className="flex flex-wrap gap-2 mt-6">
             {paymentMethods.map((method) => (
               <span
                 key={method}
-                className="font-body font-normal"
-                style={{ fontSize: '12px', color: '#6B7280' }}
+                className="font-body text-[13px] text-[#D1D5DB] rounded-full px-3 py-1.5"
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}
               >
                 {method}
               </span>
             ))}
           </div>
         </div>
-      </div>
-    </div>
+
+        <ol className="glass px-6 py-2 list-none m-0">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="grid gap-4 py-4"
+              style={{
+                gridTemplateColumns: '36px minmax(0,1fr)',
+                borderTop: i > 0 ? '1px solid rgba(255,255,255,0.08)' : undefined,
+              }}
+            >
+              <span
+                className="w-9 h-9 rounded-full grid place-items-center font-display font-bold text-[15px] text-sky"
+                style={{ background: 'rgba(124,155,245,0.16)' }}
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <p className="font-display font-semibold text-[16px] text-white">{step.title}</p>
+                <p className="font-body text-[14px] text-[#B3B8C2] mt-0.5">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </motion.div>
+    </DotTexture>
   );
 }
 

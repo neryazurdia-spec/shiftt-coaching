@@ -14,6 +14,10 @@
   --color-mid: #6B7280;
   --color-dim: #E5E7EB;
   --color-accent: #1B4ED8;
+  --color-sky: #7C9BF5;      /* mismo azul, más claro: solo texto sobre negro */
+  --color-g1: #8B93A1;       /* gris legible sobre negro (6.4:1) */
+  --color-g2: #5B6472;       /* gris legible sobre blanco (6.0:1) */
+  --ease-soft: cubic-bezier(.22,.8,.24,1);
 }
 
 @layer base {
@@ -34,6 +38,56 @@
     font-family: var(--font-display);
     font-weight: 600;
     line-height: 1.1;
+  }
+}
+
+@layer components {
+  /* Vidrio sobre fondo oscuro */
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+  /* Vidrio sobre fondo claro */
+  .glass-light {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(10, 10, 10, 0.07);
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 #fff, 0 18px 36px -24px rgba(27, 78, 216, 0.32);
+    transition: transform 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft);
+  }
+  .glass-light.lift:hover {
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 #fff, 0 24px 44px -22px rgba(27, 78, 216, 0.4);
+  }
+  /* Fondo claro con manchas suaves */
+  .wash-light {
+    background:
+      radial-gradient(640px 420px at 0% 0%, rgba(27, 78, 216, 0.07), transparent 70%),
+      radial-gradient(520px 380px at 100% 100%, rgba(124, 155, 245, 0.1), transparent 70%),
+      #fff;
+  }
+  .type-cursor::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--color-accent);
+    animation: blink 0.8s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-light, .glass-light.lift:hover { transition: none; transform: none; }
+    .type-cursor::after { animation: none; }
   }
 }
 

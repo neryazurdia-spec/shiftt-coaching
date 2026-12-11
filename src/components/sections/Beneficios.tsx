@@ -39,28 +39,27 @@ const seasonalCards: SeasonalCard[] = [
 
 /**
  * Beneficios — lista de beneficios incluidos en los servicios de SHIFTT Coaching
- * y sub-sección de beneficios de temporada para clientes activos sobre fondo oscuro.
+ * en una tarjeta de vidrio claro, y beneficios de temporada en vidrio sobre fondo oscuro.
  */
 export function Beneficios() {
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="wash-light py-16 md:py-24">
       <div className="max-w-[1200px] mx-auto px-6">
         <SectionLabel>Además del servicio</SectionLabel>
         <h2
           className="font-display font-bold text-[#0A0A0A] mt-3"
-          style={{ fontSize: '48px', letterSpacing: '-1.5px', marginBottom: '32px' }}
+          style={{ fontSize: 'clamp(32px, 4.6vw, 48px)', letterSpacing: '-0.035em', marginBottom: '28px' }}
         >
           Beneficios
         </h2>
 
         {/* Benefits list */}
-        <div>
+        <div className="glass-light px-6">
           {benefits.map((benefit, index) => (
             <div
               key={benefit.label}
               style={{
-                borderTop: '1px solid #E5E7EB',
-                borderBottom: index === benefits.length - 1 ? '1px solid #E5E7EB' : undefined,
+                borderTop: index > 0 ? '1px solid rgba(10,10,10,0.07)' : undefined,
                 padding: '20px 0',
               }}
             >
@@ -71,32 +70,29 @@ export function Beneficios() {
 
         {/* Seasonal benefits */}
         <div style={{ marginTop: '48px' }}>
-          <DotTexture className="px-8 py-7">
+          <DotTexture className="px-6 py-7 md:px-8 rounded-[20px] overflow-hidden">
             <p
-              className="font-body font-semibold uppercase"
-              style={{ fontSize: '10px', color: '#1B4ED8', letterSpacing: '3px', marginBottom: '4px' }}
+              className="font-body font-medium text-[13px] text-sky"
+              style={{ marginBottom: '4px' }}
             >
-              PARA CLIENTES ACTIVOS
+              Para clientes activos
             </p>
             <h3
               className="font-display font-bold text-white"
-              style={{ fontSize: '18px', marginBottom: '16px' }}
+              style={{ fontSize: '20px', marginBottom: '16px' }}
             >
               Beneficios de temporada
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-[10px]">
               {seasonalCards.map((card) => (
-                <div
-                  key={card.description}
-                  style={{ backgroundColor: '#141414', padding: '14px 16px' }}
-                >
-                  <p className="font-display font-bold text-white" style={{ fontSize: '18px' }}>
+                <div key={card.description} className="glass" style={{ padding: '16px 18px' }}>
+                  <p className="font-display font-bold text-white tabular-nums" style={{ fontSize: '24px', letterSpacing: '-0.02em' }}>
                     {card.price}
                   </p>
                   <p
                     className="font-body font-normal"
-                    style={{ fontSize: '12px', color: '#9CA3AF', lineHeight: 1.5, marginTop: '3px' }}
+                    style={{ fontSize: '14px', color: '#B3B8C2', lineHeight: 1.5, marginTop: '4px' }}
                   >
                     {card.description}
                   </p>

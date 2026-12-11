@@ -15,6 +15,15 @@ const config: Config = {
         mid: "#6B7280",
         dim: "#E5E7EB",
         accent: "#1B4ED8",
+        sky: "#7C9BF5",
+        g1: "#8B93A1",
+        g2: "#5B6472",
+      },
+      borderRadius: {
+        card: "20px",
+      },
+      transitionTimingFunction: {
+        soft: "cubic-bezier(.22,.8,.24,1)",
       },
       fontFamily: {
         display: ["var(--font-display)", "DM Sans", "sans-serif"],

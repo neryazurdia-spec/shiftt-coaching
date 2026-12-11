@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { DotTexture, SectionLabel, SlashItem } from '@/components/ui';
+import { DotTexture, SectionLabel, Button } from '@/components/ui';
 
 interface Service {
   title: string;
@@ -22,10 +22,12 @@ const services: Service[] = [
     description: 'Mediante Social Selling Index (SSI)',
   },
   {
-    title: 'Orientación de carrera: ¿A qué puestos aplicar? ¿Cómo dar el salto de industria? ¿Qué te falta para llegar donde quieres?',
+    title: 'Orientación de carrera',
+    description: '¿A qué puestos aplicar? ¿Cómo dar el salto de industria? ¿Qué te falta para llegar donde quieres?',
   },
   {
-    title: 'Informe personal con plan de acción de 3 meses y estrategias para aumentar tus probabilidades de contratación',
+    title: 'Informe personal con plan de acción de 3 meses',
+    description: 'Estrategias para aumentar tus probabilidades de contratación',
   },
 ];
 
@@ -36,17 +38,20 @@ const questions = [
   '¿Qué información estás colocando en tu CV?',
 ];
 
-const tags = ['2 sesiones 1:1', '70 min máximo c/u', 'Virtual'] as const;
+const tags = ['1 sesión 1:1', '70 minutos', 'Virtual'] as const;
 
+/** Bonos de la oferta de lanzamiento, con el precio que tienen como servicio complementario. */
 const bonusItems = [
-  'Elaboración de presupuesto personal',
-  'Header personalizado de LinkedIn',
+  { label: 'Elaboración de presupuesto personal', value: 50 },
+  { label: 'Header personalizado de LinkedIn', value: 50 },
 ] as const;
 
+const PRICE = 150;
+const BONUS_VALUE = bonusItems.reduce((sum, b) => sum + b.value, 0);
+
 /**
- * PlanShiftt — sección del paquete principal de coaching.
- * Muestra precio, servicios incluidos, preguntas del proceso y banner de oferta de lanzamiento.
- * Usa DotTexture como fondo con glow azul. Anima al entrar en viewport.
+ * PlanShiftt — paquete principal presentado como "despiece": precio grande a la izquierda
+ * y, a la derecha, una tarjeta de vidrio con cada entregable y los bonos con su precio tachado.
  */
 export function PlanShiftt() {
   return (
@@ -56,166 +61,104 @@ export function PlanShiftt() {
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-[1200px] mx-auto px-6"
+          transition={{ duration: 0.6, ease: [0.22, 0.8, 0.24, 1] }}
+          className="max-w-[1200px] mx-auto px-6 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-start"
         >
-          {/* Header */}
-          <SectionLabel light>Paquete principal</SectionLabel>
-          <h2
-            className="font-display font-bold text-white mt-2"
-            style={{ fontSize: '52px', letterSpacing: '-2px', marginBottom: '20px' }}
-          >
-            Plan SHIFTT
-          </h2>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-[10px] mb-8">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-body font-medium uppercase"
-                style={{
-                  border: '1px solid #2A2A2A',
-                  padding: '4px 14px',
-                  color: '#6B7280',
-                  fontSize: '11px',
-                  letterSpacing: '1px',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Price block */}
-          <div className="flex items-end gap-[6px]">
-            <span
-              className="font-display font-light"
-              style={{ fontSize: '18px', color: '#6B7280', marginBottom: '14px' }}
+          {/* Columna izquierda: precio */}
+          <div>
+            <SectionLabel light>Paquete principal</SectionLabel>
+            <h2
+              className="font-display font-bold text-white mt-2"
+              style={{ fontSize: 'clamp(40px, 5vw, 52px)', letterSpacing: '-0.035em', marginBottom: '16px' }}
             >
-              Q
-            </span>
-            <span
-              className="font-display font-bold text-white"
-              style={{ fontSize: '88px', letterSpacing: '-4px', lineHeight: 1 }}
-            >
-              150
-            </span>
-            <span
-              className="font-body font-normal"
-              style={{
-                fontSize: '11px',
-                color: '#4B5563',
-                marginBottom: '18px',
-                marginLeft: '4px',
-                lineHeight: 1.6,
-              }}
-            >
-              paquete completo
-            </span>
-          </div>
+              Plan SHIFTT
+            </h2>
 
-          {/* Divider */}
-          <div aria-hidden="true" style={{ height: '1px', background: '#1A1A1A', margin: '32px 0' }} />
-
-          {/* Services list */}
-          <div className="flex flex-col">
-            {services.map((service, index) => (
-              <div
-                key={service.title}
-                style={{
-                  borderBottom: index < services.length - 1 ? '1px solid #1A1A1A' : undefined,
-                  paddingBottom: '16px',
-                  paddingTop: index > 0 ? '16px' : '0',
-                }}
-              >
-                <SlashItem title={service.title} description={service.description} titleColor="#FFFFFF" />
-              </div>
-            ))}
-          </div>
-
-          {/* Questions block */}
-          <div
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              borderLeft: '3px solid #374151',
-              padding: '20px 24px',
-              marginTop: '32px',
-            }}
-          >
-            <p
-              className="font-body font-semibold uppercase"
-              style={{ fontSize: '10px', letterSpacing: '3px', color: '#4B5563', marginBottom: '12px' }}
-            >
-              DURANTE ESTAS SESIONES RESPONDEREMOS
-            </p>
-            {questions.map((q) => (
-              <p
-                key={q}
-                className="font-body font-normal"
-                style={{ fontSize: '13px', color: '#6B7280', lineHeight: 1.8 }}
-              >
-                — {q}
-              </p>
-            ))}
-          </div>
-
-          {/* Launch banner */}
-          <div
-            className="relative"
-            style={{ marginTop: '32px', border: '1.5px solid #1B4ED8', padding: '20px 24px' }}
-          >
-            <span
-              className="absolute font-body font-bold uppercase"
-              style={{
-                top: '-10px',
-                left: '16px',
-                background: '#1B4ED8',
-                color: '#FFFFFF',
-                fontSize: '9px',
-                letterSpacing: '2px',
-                padding: '3px 10px',
-              }}
-            >
-              Oferta de lanzamiento
-            </span>
-
-            <p
-              className="font-display font-semibold text-white"
-              style={{ fontSize: '14px', marginBottom: '10px' }}
-            >
-              Al adquirir el Plan SHIFTT recibes sin costo adicional:
-            </p>
-
-            <div className="flex flex-wrap gap-6">
-              {bonusItems.map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: '6px',
-                      height: '6px',
-                      borderRadius: '50%',
-                      background: '#1B4ED8',
-                      flexShrink: 0,
-                    }}
-                  />
-                  <span
-                    className="font-body font-normal"
-                    style={{ fontSize: '12px', color: '#D1D5DB' }}
-                  >
-                    {item}
-                  </span>
-                </div>
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-body font-medium text-[13px] text-[#D1D5DB] rounded-full px-3 py-1.5"
+                  style={{ border: '1px solid rgba(255,255,255,0.14)' }}
+                >
+                  {tag}
+                </span>
               ))}
             </div>
 
             <p
-              className="font-body font-normal"
-              style={{ fontSize: '10px', color: '#4B5563', letterSpacing: '1px', marginTop: '10px' }}
+              className="font-display font-bold text-white tabular-nums mt-7 mb-2"
+              style={{ fontSize: 'clamp(84px, 11vw, 128px)', letterSpacing: '-0.06em', lineHeight: 0.9 }}
             >
-              PRIMEROS 12 CUPOS · SUJETA A DISPONIBILIDAD
+              <span className="text-g1 align-[0.95em] mr-1.5" style={{ fontSize: '0.32em', letterSpacing: 0 }}>
+                Q
+              </span>
+              {PRICE}
             </p>
+            <p className="font-body text-[15px] text-[#B3B8C2] max-w-[36ch] mb-7">
+              Paquete completo. Incluye dos extras que por separado cuestan Q{BONUS_VALUE}.
+            </p>
+
+            <Button variant="primary" href="https://calendar.app.google/4Be7DMWFuFzKJqDv7" target="_blank">
+              Agendar discovery call <span aria-hidden="true">→</span>
+            </Button>
+
+            <div className="glass mt-8 px-6 py-5">
+              <p className="font-body font-semibold text-[13px] text-g1 mb-2">Durante la sesión responderemos</p>
+              {questions.map((q) => (
+                <p key={q} className="font-body text-[14px] leading-7 text-[#B3B8C2]">
+                  — {q}
+                </p>
+              ))}
+            </div>
+          </div>
+
+          {/* Columna derecha: despiece */}
+          <div className="glass px-6 pt-2 pb-5" aria-label="Despiece del Plan SHIFTT">
+            <p className="font-body font-semibold text-[13px] text-g1 mt-4 mb-1">Despiece del Plan SHIFTT</p>
+            {services.map((s) => (
+              <div
+                key={s.title}
+                className="grid gap-3 py-3 items-baseline"
+                style={{ gridTemplateColumns: '18px minmax(0,1fr) auto', borderBottom: '1px solid rgba(255,255,255,.08)' }}
+              >
+                <span className="font-display font-bold text-[17px] text-sky" aria-hidden="true">
+                  /
+                </span>
+                <span className="font-body text-[15px] text-white">
+                  {s.title}
+                  {s.description && <span className="block text-[13px] text-g1 mt-0.5">{s.description}</span>}
+                </span>
+                <span className="font-body text-[13px] text-[#B3B8C2] whitespace-nowrap">Incluido</span>
+              </div>
+            ))}
+
+            <p className="font-body font-semibold text-[13px] text-g1 mt-5 mb-1">
+              Oferta de lanzamiento · primeros 12 cupos, sujeta a disponibilidad
+            </p>
+            {bonusItems.map((b) => (
+              <div
+                key={b.label}
+                className="grid gap-3 py-3 items-baseline"
+                style={{ gridTemplateColumns: '18px minmax(0,1fr) auto', borderBottom: '1px solid rgba(255,255,255,.08)' }}
+              >
+                <span className="font-display font-bold text-[17px] text-sky" aria-hidden="true">
+                  /
+                </span>
+                <span className="font-body text-[15px] text-white">{b.label}</span>
+                <span className="font-body text-[13px] whitespace-nowrap">
+                  <s className="text-g1">Q{b.value}</s>
+                  <b className="ml-1.5 font-semibold" style={{ color: '#7FE0B0' }}>
+                    Q0
+                  </b>
+                </span>
+              </div>
+            ))}
+
+            <div className="flex justify-between items-baseline gap-3 pt-4 font-display font-semibold text-white">
+              <span className="text-[15px]">Pagás</span>
+              <span className="text-[26px] tracking-[-0.02em] tabular-nums">Q{PRICE}</span>
+            </div>
           </div>
         </motion.div>
       </DotTexture>
